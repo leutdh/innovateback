@@ -19,7 +19,7 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 app.use(cookieParser()); // Habilitar el manejo de cookies
 // Configuración de CORS
-app.use(cors());
+app.use(cors("*")); // Permitir solicitudes desde cualquier origen
 
 app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());

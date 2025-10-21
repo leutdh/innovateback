@@ -7,11 +7,20 @@ const { connectDB } = require("./App/server");
 const ProductsRoute = require("./App/rutas/Products.ruta");
 const CategoryRoute = require("./App/rutas/rutas-categorias");
 const ProductosRuta = require("./App/rutas/rutas-productos");
-const ModelosRuta = require("./App/rutas/rutas-modelos");
-const ModelosPlayRuta = require("./App/rutas/rutas-modelosPlay");
-const VersionPlayRuta = require("./App/rutas/rutas-versionPlay");
+
+// ✅ NUEVAS RUTAS - Sistema EAV
+const MarcasRuta = require("./App/rutas/rutas-marcas");
+const TiposRuta = require("./App/rutas/rutas-tipos");
+const AtributosRuta = require("./App/rutas/rutas-atributos");
+const VariantesRuta = require("./App/rutas/rutas-variantes");
+
+// ⚠️ RUTAS OBSOLETAS - Comentadas temporalmente
+// const ModelosRuta = require("./App/rutas/rutas-modelos");
+// const ModelosPlayRuta = require("./App/rutas/rutas-modelosPlay");
+// const VersionPlayRuta = require("./App/rutas/rutas-versionPlay");
+// const OrdersRuta = require("./App/rutas/rutas-ordenes"); // Sistema de órdenes eliminado
+
 const UsuariosRuta = require("./App/rutas/rutas-usuarios");
-const OrdersRuta = require("./App/rutas/rutas-ordenes");
 const iniciarCronJob = require("./App/utils/scrap-timer");
 
 
@@ -31,11 +40,20 @@ connectDB();
 app.use("/api", ProductsRoute);
 app.use("/categorias", CategoryRoute);
 app.use("/productos", ProductosRuta);
-app.use("/modelos", ModelosRuta);
-app.use("/modelosplay", ModelosPlayRuta);
-app.use("/versionplay", VersionPlayRuta);
+
+// ✅ NUEVAS RUTAS - Sistema EAV
+app.use("/api/marcas", MarcasRuta);
+app.use("/api/tipos", TiposRuta);
+app.use("/api/atributos", AtributosRuta);
+app.use("/api/variantes", VariantesRuta);
+
+// ⚠️ RUTAS OBSOLETAS - Comentadas temporalmente (ver MIGRACION_PENDIENTE.md)
+// app.use("/modelos", ModelosRuta);
+// app.use("/modelosplay", ModelosPlayRuta);
+// app.use("/versionplay", VersionPlayRuta);
+// app.use("/ordenes", OrdersRuta); // Sistema de órdenes eliminado
+
 app.use("/user", UsuariosRuta);
-app.use("/ordenes", OrdersRuta);
 
 // Iniciar tareas programadas
 iniciarCronJob();
